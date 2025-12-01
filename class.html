@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head><meta charset='utf-8'><title>Class {{class.class_code}}</title><link rel='stylesheet' href='/static/style.css'></head>
+<body>
+  <a href='/admin/dashboard'>Back to dashboard</a>
+  <h2>{{class.class_code}} - {{class.class_name}}</h2>
+  <h3>Students</h3>
+  <table>
+    <thead><tr><th>Roll</th><th>USN</th><th>Name</th><th>Voice</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{s.roll_no}}</td>
+        <td>{{s.usn}}</td>
+        <td>{{s.name}}</td>
+        <td>{{ 'Yes' if s.voice_enrolled else 'No' }}</td>
+        <td>
+          <form method='post' action='/admin/class/{{class.id}}/students/delete' style='display:inline'>
+            <input type='hidden' name='student_id' value='{{s.id}}' />
+            <button type='submit'>Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>Add Student</h4>
+  <form method='post' action='/admin/class/{{class.id}}/students/add'>
+    <input name='usn' placeholder='USN' required />
+    <input name='name' placeholder='Name' required />
+    <input name='roll_no' placeholder='Roll No' required />
+    <button type='submit'>Add Student</button>
+  </form>
+
+  <h4>Attendance</h4>
+  <p>Use the student-side app to verify voice. Or use CSV export.</p>
+  <a href='/admin/attendance/{{class.id}}'>View today's attendance</a>
+</body>
+</html>
